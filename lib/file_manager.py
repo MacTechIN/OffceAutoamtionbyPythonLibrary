@@ -141,3 +141,45 @@ def write_text_file(path: str, content: str, mode='w'):
     except Exception as e:
         print(f"파일 쓰기 중 오류 발생: {e}")
         return False
+
+
+import csv
+
+def read_csv_file(path: str, encoding='utf-8', as_dict=False):
+    """
+    CSV 파일을 읽어 데이터를 반환합니다. (은유: '격자무늬 서류함의 데이터 읽기')
+    as_dict=True 면 딕셔너리 리스트로, False 면 단순 리스트의 리스트로 반환합니다.
+    """
+    if not os.path.exists(path):
+        return None
+    
+    try:
+        with open(path, 'r', encoding=encoding) as f:
+            if as_dict:
+                reader = csv.DictReader(f)
+                return [row for row in reader]
+            else:
+                reader = csv.reader(f)
+                return [row for row in reader]
+    except Exception as e:
+        print(f"CSV 읽기 중 오류 발생: {e}")
+        return None
+
+
+def write_csv_file(path: str, data: list, encoding='utf-8', newline=''):
+    """
+    데이터를 CSV 파일로 저장합니다. (은유: '표 양식에 맞춰 서류 작성하기')
+    data는 리스트의 리스트(rows) 형태여야 합니다.
+    """
+    try:
+        dst_dir = os.path.dirname(path)
+        if dst_dir and not os.path.exists(dst_dir):
+            os.makedirs(dst_dir, exist_ok=True)
+            
+        with open(path, 'w', encoding=encoding, newline=newline) as f:
+            writer = csv.writer(f)
+            writer.writerows(data)
+        return True
+    except Exception as e:
+        print(f"CSV 쓰기 중 오류 발생: {e}")
+        return False

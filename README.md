@@ -107,3 +107,13 @@
   - `myStudy/Chapter_1/practice_2.py`: 텍스트 파일 생성 및 읽기 실습 완료
   - `doc/Chapter_1/Text_Editor.md`: 일기장과 펜 비유를 통한 텍스트 다루기 해설서 작성
 - **버전:** v1.3.0
+
+### [2026-03-01] v1.4.0 표 형식(CSV) 데이터 제어 라이브러리 확장
+
+- **작업 내용:** 엑셀형 데이터(CSV)를 읽고 쓰는 핵심 함수 구현 (`read_csv_file`, `write_csv_file`)
+- **세부 사항:** 
+  - 리스트 방식뿐만 아니라 제목(Key) 기반의 딕셔너리(`as_dict=True`) 로직 지원
+  - 도서 예제(Ch1-5)의 데이터를 기반으로 실습 환경 구축
+  - `myStudy/Chapter_1/practice_3_csv.py`: CSV 읽기/쓰기 및 딕셔너리 변환 실습 완료
+  - `doc/Chapter_1/CSV_Handler.md`: '격자무늬 서류함' 비유를 통한 CSV 해설서 작성
+- **버전:** v1.4.0
