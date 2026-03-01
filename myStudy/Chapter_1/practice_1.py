@@ -17,3 +17,8 @@ check_existence("non_existent_file.txt")
 # 3. 존재하지 않는 폴더 확인
 print("\n--- [테스트 3: 존재하지 않는 폴더 확인] ---")
 check_existence("fake_directory/")
+
+# 4. 새로 만든 Book 폴더 확인 (사용자 요청 실습)
+print("\n--- [테스트 4: 새로 만든 Book 폴더 확인] ---")
+if check_existence("/Users/sl/Workspace/17.Automation/Office_Automation_Python/myStudy/Book"):
+    print("성공: 'myStudy/Book' 폴더가 안전하게 존재합니다!")
