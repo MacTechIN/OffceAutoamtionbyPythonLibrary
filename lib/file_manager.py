@@ -25,3 +25,24 @@ def check_existence(path: str) -> bool:
         print(f"'{path}' : 파일 없음")
     
     return False
+
+
+def confirm_folder_status(path: str) -> str:
+    """
+    폴더의 존재 여부를 확인하고, 도서 예제와 동일하게 메시지를 반환/출력합니다.
+    
+    은유: "초인종을 눌러서 안에 사람이 있는지(폴더 있음) 없는지(폴더 없음) 확인하는 과정"입니다.
+    
+    Args:
+        path (str): 확인할 폴더 경로
+        
+    Returns:
+        str: '폴더 있음' 또는 '폴더 없음'
+    """
+    if os.path.exists(path):
+        status = "폴더 있음"
+    else:
+        status = "폴더 없음"
+    
+    print(status)
+    return status
